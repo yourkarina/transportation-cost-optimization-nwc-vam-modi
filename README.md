@@ -1,12 +1,8 @@
-# UAS-TEKNIK-OPTIMASI-KEL-05
-UAS Teknik Optimasi Kelompok 5 - Optimasi Distribusi Daging Ayam Broiler PT. Griya Mitra Poultry
 # Analysis of Optimal Solutions to Transportation Problems in Broiler Chicken Meat Distribution at PT. Griya Mitra Poultry Using the NWC, VAM, and MODI Methods
 
-Repositori ini berisi dokumentasi, laporan mini journal review, perhitungan manual, dan implementasi komputasional menggunakan Python untuk **Ujian Akhir Semester (UAS) Mata Kuliah Teknik Optimasi**.
+Repositori dibuat untuk memenuhi tugas **Ujian Akhir Semester (UAS) Mata Kuliah Teknik Optimasi** — Program Studi Sains Data, Fakultas Matematika dan Ilmu Pengetahuan Alam, Universitas Negeri Surabaya.
 
 ## Anggota Kelompok 5
-**Program Studi Sains Data, Fakultas Matematika dan Ilmu Pengetahuan Alam, Universitas Negeri Surabaya**
-
 | No | Nama | NIM |
 |---|---|---|
 | 1 | Alin Tifana Safitri | 23031554019 |
@@ -14,23 +10,24 @@ Repositori ini berisi dokumentasi, laporan mini journal review, perhitungan manu
 | 3 | Shazrin Fhariza Amerta | 23031554150 |
 | 4 | Jesika Trisyanda | 23031554228 |
 
-## Deskripsi Permasalahan
-Permasalahan yang dikaji adalah optimasi distribusi daging ayam broiler di **PT. Griya Mitra Poultry** dari **4 sumber pasokan** (`Buyer 1`–`Buyer 4`) menuju **4 wilayah tujuan** (`Surabaya`, `Gresik`, `Sidoarjo`, dan `Jombang`) dengan total pasokan dan permintaan seimbang (*balanced transportation problem*) sebesar **7.800 unit/ton per periode**.
+## Deskripsi Proyek
+Proyek ini merupakan kajian (*mini journal review*) sekaligus implementasi komputasional terhadap permasalahan optimasi transportasi pada distribusi daging ayam broiler di **PT. Griya Mitra Poultry**. Permasalahan dimodelkan sebagai *balanced transportation problem* berukuran 4 × 4 (total pasokan dan permintaan sama-sama sebesar **7.800 ton/unit per periode**), yang mencakup 4 sumber pasokan (`Pembeli 1`, `Pembeli 2`, `Pembeli 3`, `Pembeli 4`) dan 4 wilayah tujuan (`Surabaya`, `Gresik`, `Sidoarjo`, dan `Jombang`).
 
-Penelitian ini mengkaji dan membandingkan metode:
-* **North West Corner (NWC)** – Solusi awal berdasarkan posisi sel.
-* **Vogel's Approximation Method (VAM)** – Solusi awal berbasis penalti biaya.
-* **Modified Distribution Method (MODI)** – Uji optimalitas solusi.
-* **Linear Programming (`scipy.optimize.linprog`)** – Verifikasi komputasional dengan Python.
+Tujuan utama proyek ini adalah meminimalkan total biaya distribusi dengan membandingkan dan memverifikasi beberapa metode:
+* **North West Corner (NWC):** Menentukan solusi awal berdasarkan urutan posisi sel dari kiri atas tanpa mempertimbangkan biaya.
+* **Vogel's Approximation Method (VAM):** Menentukan solusi awal dengan mempertimbangkan selisih (penalti) dua biaya terkecil pada setiap baris dan kolom.
+* **Modified Distribution Method (MODI):** Menguji optimalitas dari solusi awal yang dihasilkan oleh VAM.
+* **Pemrograman Linear (Python `scipy.optimize.linprog`):** Memverifikasi kembali solusi optimal menggunakan komputasi Python dengan metode `highs`.
 
-## Isi Repositori
-* `UAS_TO_Kelompok_05.pdf` — Laporan lengkap *Mini Journal Review* Teknik Optimasi.
-* `*.ipynb` — Notebook Python (Google Colab/Jupyter) berisi implementasi model transportasi menggunakan NumPy, Pandas, dan SciPy.
-* `Perhitungan_Manual_NWC_VAM_UAS _TO_Kel_05.xlsx` — Spreadsheet perhitungan manual metode NWC, VAM, dan perbandingan hasil.
+Hasil menunjukkan bahwa **VAM** menghasilkan biaya lebih rendah dibandingkan NWC (penghematan sebesar **6,12%**), dan uji **MODI** serta verifikasi Python maupun spreadsheet manual memastikan solusi tersebut sudah optimal.
+
+## Deskripsi File
+Berikut adalah daftar file yang terdapat di dalam repositori ini:
+* **`UAS_TO_Kelompok_05.pdf`** — Laporan lengkap *Mini Journal Review* Teknik Optimasi yang berisi pendahuluan, formulasi model matematis, penjelasan metode (NWC, VAM, MODI), hasil dan pembahasan, evaluasi keterbatasan artikel, implementasi komputasional, serta kesimpulan.
+* **`Kode_UAS_TO_Kelompok_05.ipynb`** — File notebook Python (Google Colab / Jupyter Notebook) yang berisi implementasi kode menggunakan library `NumPy`, `Pandas`, dan `SciPy` (`linprog`) untuk mencari total biaya minimum, menampilkan tabel alokasi distribusi optimal, dan memverifikasi hasilnya terhadap artikel.
+* **`Perhitungan_Manual_NWC_VAM_UAS _TO_Kel_05.xlsx`** — File spreadsheet Excel yang berisi langkah-langkah perhitungan manual metode NWC, VAM, serta perbandingan total biaya distribusi sebagai pembanding hasil komputasi Python dan artikel.
 
 ## Ringkasan Hasil Optimasi
-
-### Perbandingan Total Biaya Distribusi
 | Metode | Total Biaya Distribusi (Skala Tabel Artikel) |
 |---|---|
 | NWC | Rp3.105.000 |
@@ -39,22 +36,11 @@ Penelitian ini mengkaji dan membandingkan metode:
 | Implementasi Python (`linprog` HiGHS) | Rp2.915.000 |
 | Perhitungan Manual (Spreadsheet) | Rp2.915.000 |
 
-> **Catatan Penghematan:** VAM menghasilkan biaya distribusi **Rp190.000 lebih rendah (hemat 6,12%)** dibandingkan NWC. *(Apabila satuan pasokan adalah ton dan biaya dalam Rp/kg, maka total biaya optimal setelah konversi adalah **Rp2.915.000.000** berbanding **Rp3.105.000.000** untuk NWC).*
+> **Catatan:** VAM menghemat biaya sebesar **Rp190.000 (6,12%)** dibandingkan NWC pada skala angka tabel artikel (atau **Rp190.000.000** apabila satuan pasokan adalah ton dan biaya dalam Rp/kg, dengan biaya optimal menjadi **Rp2.915.000.000**).
 
-### Rute Distribusi Optimal
-| Sumber | Tujuan | Alokasi (Ton/Unit) | Biaya per kg | Total Biaya (Setelah Konversi) |
-|---|---|---|---|---|
-| Pembeli 1 | Sidoarjo | 800 | Rp300 | Rp240.000.000 |
-| Pembeli 2 | Surabaya | 2.000 | Rp350 | Rp700.000.000 |
-| Pembeli 3 | Surabaya | 500 | Rp600 | Rp300.000.000 |
-| Pembeli 3 | Gresik | 1.500 | Rp350 | Rp525.000.000 |
-| Pembeli 3 | Sidoarjo | 1.000 | Rp450 | Rp450.000.000 |
-| Pembeli 3 | Jombang | 1.000 | Rp400 | Rp400.000.000 |
-| Pembeli 4 | Jombang | 1.000 | Rp300 | Rp300.000.000 |
-| **Total** | | **7.800** | | **Rp2.915.000.000** |
-
-## Cara Menjalankan Kode Python
-1. Buka file notebook `.ipynb` menggunakan **Google Colab** atau **Jupyter Notebook**.
-2. Pastikan library berikut sudah terinstal (di Google Colab biasanya sudah tersedia otomatis):
-   ```bash
-   pip install numpy pandas scipy
+## Jurnal Artikel yang Digunakan
+* **Judul:** *Analysis of Optimal Solutions to Transportation Problems in Broiler Chicken Meat Distribution at PT. Griya Mitra Poultry Using the NWC, VAM, and MODI Methods*
+* **Penulis:** Yulis Dwi Riyana, Alfina Nur Fazhira, Hesti Widyawati, Rakhmat Dermawan, Lisnani, dan Sumarni (2026)
+* **Jurnal:** *Jurnal Edukasi dan Sains Matematika (JES-MAT)*, Vol. 12, No. 1, hlm. 29–38, September 2026
+* **DOI:** `10.25134/jes-mat.v12i1.53`
+* **Tautan Artikel:** [https://jesmat.uniku.ac.id/pub/en/article/view/53](https://jesmat.uniku.ac.id/pub/en/article/view/53)
